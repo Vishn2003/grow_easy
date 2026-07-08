@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 const BATCH_SIZE = 15;
-const BACKEND_URL = 'http://localhost:5000';
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
 
 export default function Home() {
   // Theme State
