@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
 
-dotenv.config();
+dotenv.config({ override: true });
 
 // Initialize the Gemini client. If GEMINI_API_KEY is not in process.env, it will fail, 
 // so we ensure it's loaded. We use the key from process.env.
