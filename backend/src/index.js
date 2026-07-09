@@ -32,7 +32,11 @@ const upload = multer({
   }
 });
 
-// Root check endpoint
+// Root check endpoints
+app.get('/', (req, res) => {
+  res.status(200).json({ status: 'OK', message: 'GrowEasy CRM Importer Backend API is active' });
+});
+
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() });
 });
@@ -44,6 +48,24 @@ app.post('/api/upload-csv', upload.single('file'), uploadCSV);
 app.post('/api/import-batch', importBatch);
 
 // Start the Express Server
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Express server running on port ${PORT}`);
 });
+
+// Graceful shutdown
+process.on('SIGTERM', () => {
+  console.log('SIGTERM signal received: closing HTTP server');
+  server.close(() => {
+    console.log('HTTP server closed');
+    process.exit(0);
+  });
+});
+
+process.on('SIGINT', () => {
+  console.log('SIGINT signal received: closing HTTP server');
+  server.close(() => {
+    console.log('HTTP server closed');
+    process.exit(0);
+  });
+});
+
